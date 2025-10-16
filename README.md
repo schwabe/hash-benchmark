@@ -113,3 +113,21 @@ double checked. This is only meant to give a rough estimate.
     BenchmarkHashOvpn<128>                 73.6 ns         73.5 ns      9498106
     BenchmarkHashSipHash<128>              65.6 ns         65.6 ns     10663509
     BenchmarkHashSipHashOpenSSL<128>        258 ns          258 ns      2715104
+
+### 13th Gen Intel(R) Core(TM) i9-13900K (Windows)
+
+    ---------------------------------------------------------------------------
+    Benchmark                                 Time             CPU   Iterations
+    ---------------------------------------------------------------------------
+    BenchmarkHashOvpn<4>                   3.08 ns         3.11 ns    235789474
+    BenchmarkHashSipHash<4>                9.01 ns         9.00 ns     74666667
+    BenchmarkHashSipHashOpenSSL<4>          210 ns          205 ns      3200000
+    BenchmarkHashOvpn<8>                   3.37 ns         3.30 ns    203636364
+    BenchmarkHashSipHash<8>                12.0 ns         11.7 ns     56000000
+    BenchmarkHashSipHashOpenSSL<8>          212 ns          213 ns      3446154
+    BenchmarkHashOvpn<16>                  7.54 ns         7.53 ns    112000000
+    BenchmarkHashSipHash<16>               14.5 ns         14.0 ns     44800000
+    BenchmarkHashSipHashOpenSSL<16>         210 ns          213 ns      3446154
+    BenchmarkHashOvpn<128>                 54.2 ns         51.6 ns     11200000
+    BenchmarkHashSipHash<128>              51.8 ns         51.6 ns     10000000
+    BenchmarkHashSipHashOpenSSL<128>        247 ns          251 ns      2986667
