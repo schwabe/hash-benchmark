@@ -30,14 +30,11 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <cstdint>
+#include <stdexcept>
 
-/* default: SipHash-2-4 */
-#ifndef cROUNDS
-#define cROUNDS 2
-#endif
-#ifndef dROUNDS
-#define dROUNDS 4
-#endif
+
+
 
 #define ROTL(x, b) (uint64_t)(((x) << (b)) | ((x) >> (64 - (b))))
 
@@ -99,6 +96,7 @@
  * out: pointer to output data (write-only), outlen bytes must be allocated
  *  outlen: length of the output in bytes, must be 8 or 16
  */
+template<int cROUNDS, int dROUNDS>
 int
 siphash_reference(const void *in, const size_t inlen, const void *k,
                   uint8_t *out, const size_t outlen)
@@ -106,7 +104,8 @@ siphash_reference(const void *in, const size_t inlen, const void *k,
     const unsigned char *ni = (const unsigned char *)in;
     const unsigned char *kk = (const unsigned char *)k;
 
-    assert((outlen == 8) || (outlen == 16));
+    if((outlen != 8) && (outlen != 16))
+        throw std::runtime_error("siphash_reference: invalid output length");
     uint64_t v0 = UINT64_C(0x736f6d6570736575);
     uint64_t v1 = UINT64_C(0x646f72616e646f6d);
     uint64_t v2 = UINT64_C(0x6c7967656e657261);

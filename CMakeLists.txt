@@ -14,11 +14,11 @@ set(SOURCE_FILES
 	list.h
 	siphash.h
 	siphash_openssl.c
-	siphash_reference.c
+	siphash_reference.h
 	syshead.h
 )
 
-add_definitions()
+add_executable(benchhash ${SOURCE_FILES})
 
 target_link_libraries(benchhash PUBLIC OpenSSL::SSL OpenSSL::Crypto)
 target_link_libraries(benchhash PUBLIC  benchmark::benchmark)
